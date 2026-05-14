@@ -1,0 +1,834 @@
+/* =========================================================
+   UNObanegaard – Kaffe & ChatGPT
+   Brand theme for Reveal.js
+   ========================================================= */
+
+:root {
+  --uno-navy:       #2D4A6B;
+  --uno-navy-light: #3B5F82;
+  --uno-navy-dark:  #1E3349;
+  --uno-white:      #FFFFFF;
+  --uno-cream:      #F5F2EE;
+  --uno-cream-dark: #EAE6E0;
+  --uno-black:      #1A1A1A;
+  --uno-grey:       #8C8C8C;
+  --uno-grey-light: #D0CEC9;
+  --demo-red:       #C0392B;
+  --good-green:     #2E7D52;
+  --bad-red:        #C0392B;
+}
+
+/* ─── Base ─────────────────────────────────────────── */
+.reveal {
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  color: var(--uno-black);
+  background: var(--uno-cream);
+}
+
+.reveal .slides section {
+  text-align: left;
+  padding: 40px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.reveal h1 {
+  font-size: 2.6em;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--uno-navy);
+  line-height: 1.1;
+  margin-bottom: 0.3em;
+}
+
+.reveal h2 {
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--uno-navy);
+  margin-bottom: 0.4em;
+}
+
+.reveal h3 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--uno-navy);
+  margin-bottom: 0.3em;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.reveal p, .reveal li {
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--uno-black);
+}
+
+.reveal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reveal ul li::before {
+  content: '—';
+  color: var(--uno-navy);
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+/* ─── Section Tag (topic label above h2) ───────────── */
+.section-tag {
+  display: inline-block;
+  background: var(--uno-navy);
+  color: white;
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+/* ─── Title Slide ──────────────────────────────────── */
+.title-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  color: white;
+}
+
+.uno-wordmark {
+  font-size: 0.75em;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.4em;
+}
+
+.uno-wordmark span {
+  font-weight: 300;
+}
+
+.uno-submark {
+  font-size: 0.35em;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 2.5em;
+}
+
+.title-slide h1 {
+  font-size: 3.4em;
+  color: white;
+  line-height: 1.0;
+  margin-bottom: 0.25em;
+}
+
+.title-tagline {
+  font-size: 0.85em;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 2.5em;
+  font-style: italic;
+}
+
+.title-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.title-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75em;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.12);
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+
+/* ─── Agenda / Program ─────────────────────────────── */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.program-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 18px;
+  border-top: 4px solid var(--uno-navy);
+}
+
+.program-num {
+  font-size: 0.65em;
+  font-weight: 700;
+  color: var(--uno-navy);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.program-title {
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--uno-black);
+  line-height: 1.3;
+}
+
+.program-time {
+  font-size: 0.55em;
+  color: var(--uno-grey);
+  margin-top: 6px;
+}
+
+/* ─── Card Grid ────────────────────────────────────── */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px 20px;
+  border-left: 4px solid var(--uno-navy);
+}
+
+.card-icon {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card h3 {
+  font-size: 0.75em;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 0.6em;
+  color: var(--uno-grey);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-accent {
+  background: var(--uno-navy);
+  color: white;
+}
+
+.card-accent h3 {
+  color: white;
+}
+
+.card-accent p {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ─── Prompt Sammenligning (dårlig / god) ─────────── */
+.prompt-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.prompt-box {
+  border-radius: 12px;
+  padding: 24px 22px;
+}
+
+.prompt-bad {
+  background: #FDF2F2;
+  border-left: 5px solid var(--bad-red);
+}
+
+.prompt-good {
+  background: #F2F9F5;
+  border-left: 5px solid var(--good-green);
+}
+
+.prompt-label {
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prompt-bad .prompt-label { color: var(--bad-red); }
+.prompt-good .prompt-label { color: var(--good-green); }
+
+.prompt-text {
+  font-size: 0.65em;
+  font-family: 'Helvetica Neue', monospace;
+  line-height: 1.7;
+  color: var(--uno-black);
+  background: rgba(0,0,0,0.04);
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.prompt-why {
+  font-size: 0.55em;
+  color: var(--uno-grey);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ─── Golden Formula ────────────────────────────────── */
+.formula-box {
+  background: var(--uno-navy);
+  border-radius: 14px;
+  padding: 30px 36px;
+  margin-top: 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.formula-part {
+  text-align: center;
+  padding: 10px 20px;
+}
+
+.formula-part .f-label {
+  font-size: 0.55em;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.formula-part .f-word {
+  font-size: 0.95em;
+  font-weight: 800;
+  color: white;
+}
+
+.formula-plus {
+  font-size: 1.5em;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  padding: 0 8px;
+  align-self: center;
+}
+
+.formula-equals {
+  font-size: 1.5em;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  padding: 0 8px;
+  align-self: center;
+}
+
+.formula-result {
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 10px 22px;
+  text-align: center;
+}
+
+.formula-result .f-label {
+  font-size: 0.55em;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.formula-result .f-word {
+  font-size: 0.95em;
+  font-weight: 800;
+  color: white;
+}
+
+/* ─── Demo Slide ────────────────────────────────────── */
+.demo-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--demo-red);
+  color: white;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.demo-slide-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.demo-slide-content h2 {
+  color: white;
+  font-size: 2.0em;
+}
+
+.demo-prompt-preview {
+  background: rgba(255,255,255,0.1);
+  border-left: 4px solid rgba(255,255,255,0.4);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 20px;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.7em;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.demo-steps {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.65em;
+}
+
+.demo-step-num {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Neural Network ────────────────────────────────── */
+.neural-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.neural-net {
+  width: 100%;
+  max-width: 860px;
+}
+
+.nn-label {
+  font-size: 11px;
+  fill: var(--uno-grey);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.nn-node {
+  fill: white;
+  stroke: var(--uno-navy);
+  stroke-width: 2.5;
+}
+
+.nn-node-input { stroke: var(--uno-navy); fill: var(--uno-cream); }
+.nn-node-hidden { stroke: var(--uno-navy-light); fill: white; }
+.nn-node-output { stroke: var(--uno-navy); fill: var(--uno-navy); }
+
+.nn-conn {
+  stroke: var(--uno-grey-light);
+  stroke-width: 1;
+  fill: none;
+}
+
+.nn-conn-active {
+  stroke: var(--uno-navy-light);
+  stroke-width: 1.5;
+}
+
+.nn-pulse {
+  fill: var(--uno-navy);
+  animation: nn-travel 2.4s ease-in-out infinite;
+  opacity: 0;
+}
+
+.nn-output-label {
+  font-size: 12px;
+  fill: var(--uno-black);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  dominant-baseline: middle;
+}
+
+.nn-output-icon {
+  font-size: 14px;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+
+/* Node activation animations (staggered) */
+@keyframes nn-activate-input {
+  0%, 60%, 100% { fill: var(--uno-cream); }
+  10%, 30% { fill: var(--uno-navy-light); }
+}
+@keyframes nn-activate-h1 {
+  0%, 70%, 100% { fill: white; }
+  20%, 40% { fill: var(--uno-navy-light); opacity: 0.7; }
+}
+@keyframes nn-activate-h2 {
+  0%, 80%, 100% { fill: white; }
+  30%, 50% { fill: var(--uno-navy-light); opacity: 0.7; }
+}
+@keyframes nn-activate-h3 {
+  0%, 90%, 100% { fill: white; }
+  40%, 60% { fill: var(--uno-navy-light); opacity: 0.7; }
+}
+@keyframes nn-activate-output {
+  0%, 95%, 100% { fill: var(--uno-navy); }
+  55%, 75% { fill: #1E3349; transform: scale(1.15); }
+}
+@keyframes nn-conn-flash {
+  0%, 100% { stroke: var(--uno-grey-light); stroke-width: 1; }
+  30%, 60% { stroke: var(--uno-navy-light); stroke-width: 1.8; }
+}
+
+.nn-input-anim { animation: nn-activate-input 3s ease-in-out infinite; }
+.nn-h1-anim    { animation: nn-activate-h1 3s ease-in-out infinite; }
+.nn-h2-anim    { animation: nn-activate-h2 3s ease-in-out infinite; }
+.nn-h3-anim    { animation: nn-activate-h3 3s ease-in-out infinite; }
+.nn-out-anim   { animation: nn-activate-output 3s ease-in-out infinite; }
+.nn-conn-anim  { animation: nn-conn-flash 3s ease-in-out infinite; }
+
+/* ─── Checklist / Steps ─────────────────────────────── */
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.7em;
+  line-height: 1.5;
+}
+
+.step-list li::before { display: none; }
+
+.step-num {
+  background: var(--uno-navy);
+  color: white;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Quote / Tagline box ───────────────────────────── */
+.quote-box {
+  background: var(--uno-navy);
+  color: white;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 20px;
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.6;
+  position: relative;
+}
+
+.quote-box::before {
+  content: '"';
+  font-size: 3em;
+  color: rgba(255,255,255,0.2);
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  line-height: 1;
+}
+
+/* ─── Tag pills ─────────────────────────────────────── */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  background: var(--uno-cream-dark);
+  color: var(--uno-navy);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.55em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tag-primary {
+  background: var(--uno-navy);
+  color: white;
+}
+
+/* ─── Two-column layout ─────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.two-col-wide {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+/* ─── Icon list ─────────────────────────────────────── */
+.icon-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.68em;
+  line-height: 1.5;
+}
+
+.icon-list li::before { display: none; }
+
+.icon-list .li-icon {
+  font-size: 1.2em;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Big stat / number ─────────────────────────────── */
+.big-stat {
+  font-size: 3.5em;
+  font-weight: 900;
+  color: var(--uno-navy);
+  line-height: 1;
+}
+
+/* ─── Outro / Tak slide ─────────────────────────────── */
+.outro-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  color: white;
+}
+
+.outro-slide h1 {
+  color: white;
+  font-size: 3em;
+}
+
+.outro-slide p {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.8em;
+}
+
+.outro-qr {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5em;
+  color: var(--uno-grey);
+  text-align: center;
+  padding: 10px;
+  margin-top: 24px;
+}
+
+/* ─── Challenge / Din tur ───────────────────────────── */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.challenge-card {
+  background: white;
+  border-radius: 14px;
+  padding: 24px 20px;
+  border-top: 5px solid var(--uno-navy);
+}
+
+.challenge-num {
+  font-size: 2em;
+  font-weight: 900;
+  color: var(--uno-cream-dark);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.challenge-title {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--uno-navy);
+  margin-bottom: 6px;
+}
+
+.challenge-prompt {
+  font-size: 0.58em;
+  color: var(--uno-grey);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ─── Top tips ──────────────────────────────────────── */
+.tip-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tip-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 0.68em;
+  line-height: 1.5;
+}
+
+.tip-list li::before { display: none; }
+
+.tip-num {
+  background: var(--uno-navy);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85em;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Resource cards ────────────────────────────────── */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.resource-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.resource-icon {
+  font-size: 2em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.resource-title {
+  font-size: 0.65em;
+  font-weight: 700;
+  color: var(--uno-navy);
+  margin-bottom: 4px;
+}
+
+.resource-url {
+  font-size: 0.52em;
+  color: var(--uno-grey);
+}
+
+/* ─── Reveal.js overrides ───────────────────────────── */
+.reveal .progress { background: rgba(0,0,0,0.1); }
+.reveal .progress span { background: var(--uno-navy); }
+.reveal .controls { color: var(--uno-navy); }
+.reveal .slide-number { background: var(--uno-navy); color: white; font-size: 0.4em; }
+
+.reveal section.demo-bg { background: var(--uno-navy) !important; }
+.reveal section.dark-bg  { background: var(--uno-navy-dark) !important; }
+.reveal section.cream-bg { background: var(--uno-cream) !important; }
+
+/* Utility */
+.text-white { color: white !important; }
+.text-grey  { color: var(--uno-grey) !important; }
+.text-navy  { color: var(--uno-navy) !important; }
+.mt-sm { margin-top: 12px; }
+.mt-md { margin-top: 24px; }
+.mt-lg { margin-top: 40px; }
+.small { font-size: 0.6em; }
+.bold  { font-weight: 700; }

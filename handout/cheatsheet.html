@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <title>Kaffe & ChatGPT – Snydearket</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #2D4A6B;
+      --cream: #F5F2EE;
+      --black: #1A1A1A;
+      --grey:  #8C8C8C;
+      --good:  #2E7D52;
+      --bad:   #C0392B;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: white;
+      color: var(--black);
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 12mm 14mm 10mm;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .header-left {}
+
+    .logo-text {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .logo-sub {
+      font-size: 7.5px;
+      letter-spacing: 0.2em;
+      color: var(--grey);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .event-title {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+
+    .event-sub {
+      font-size: 8px;
+      color: var(--grey);
+      margin-top: 2px;
+    }
+
+    /* ── Grid layout ─────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* ── Section ─────────────────────────────── */
+    .section {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .section-header {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--navy);
+      opacity: 0.7;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 9px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    /* ── Formula ─────────────────────────────── */
+    .formula {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .f-part {
+      text-align: center;
+      flex: 1;
+    }
+
+    .f-label {
+      font-size: 6.5px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .f-word {
+      font-size: 11px;
+      font-weight: 900;
+      color: white;
+    }
+
+    .f-op {
+      font-size: 14px;
+      color: rgba(255,255,255,0.35);
+      font-weight: 300;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    .f-result {
+      background: rgba(255,255,255,0.12);
+      border-radius: 5px;
+      padding: 6px 10px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .f-result .f-label { color: rgba(255,255,255,0.55); }
+    .f-result .f-word  { font-size: 11px; }
+
+    /* ── Prompt boxes ─────────────────────────── */
+    .prompt-box {
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-top: 5px;
+    }
+
+    .prompt-bad  { background: #FDF2F2; border-left: 3px solid var(--bad); }
+    .prompt-good { background: #F2F9F5; border-left: 3px solid var(--good); }
+
+    .prompt-label {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .prompt-bad  .prompt-label { color: var(--bad); }
+    .prompt-good .prompt-label { color: var(--good); }
+
+    .prompt-text {
+      font-size: 8.5px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    /* ── List styles ─────────────────────────── */
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    ul.clean li {
+      font-size: 8.5px;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    ul.clean li .icon {
+      flex-shrink: 0;
+      width: 14px;
+      font-size: 9px;
+    }
+
+    /* ── Numbered tips ───────────────────────── */
+    .tip-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .tip-row:last-child { margin-bottom: 0; }
+
+    .tip-num {
+      background: var(--navy);
+      color: white;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.5px;
+    }
+
+    .tip-text {
+      font-size: 8.5px;
+      line-height: 1.45;
+    }
+
+    .tip-text strong { color: var(--navy); }
+
+    /* ── Tag pills ─────────────────────────── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .tag {
+      background: white;
+      border: 1px solid var(--grey);
+      color: var(--navy);
+      font-size: 7px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* ── Challenge prompts ────────────────── */
+    .challenge {
+      border: 1.5px solid var(--navy);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .challenge-num {
+      font-size: 16px;
+      font-weight: 900;
+      color: #E0DADA;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .challenge-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .challenge-text {
+      font-size: 7.5px;
+      color: var(--grey);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* ── Footer ──────────────────────────── */
+    .footer {
+      margin-top: 10px;
+      border-top: 1.5px solid var(--navy);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-size: 7px;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-size: 7px;
+      color: var(--grey);
+    }
+
+    .qr-placeholder {
+      width: 50px;
+      height: 50px;
+      border: 1.5px solid var(--grey);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
+      color: var(--grey);
+      text-align: center;
+    }
+
+    /* ── Dark accent section ─────────────── */
+    .section-dark {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: white;
+    }
+
+    .section-dark .section-header {
+      color: rgba(255,255,255,0.6);
+      border-bottom-color: rgba(255,255,255,0.25);
+    }
+
+    .section-dark h3 { color: white; }
+    .section-dark p { color: rgba(255,255,255,0.8); }
+
+    .section-dark ul.clean li { color: rgba(255,255,255,0.85); }
+    .section-dark ul.clean li .icon { color: white; }
+
+    @media print {
+      body { margin: 0; padding: 12mm 14mm 10mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────── -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-text">UNO<span style="font-weight:300;">banegaard</span></div>
+      <div class="logo-sub">Kaffebar &amp; Vinbar</div>
+    </div>
+    <div class="header-right">
+      <div class="event-title">Kaffe &amp; ChatGPT</div>
+      <div class="event-sub">Snydearket · Onsdag 20. maj 2025 · UNObanegaard</div>
+    </div>
+  </div>
+
+  <!-- ── ROW 1: FORMEL (fuld bredde) ────────────────── -->
+  <div class="section full-width" style="margin-bottom:8px;">
+    <div class="section-header">Den gyldne formel</div>
+    <div class="formula">
+      <div class="f-part">
+        <div class="f-label">Trin 1</div>
+        <div class="f-word">Rolle</div>
+      </div>
+      <div class="f-op">+</div>
+      <div class="f-part">
+        <div class="f-label">Trin 2</div>
+        <div class="f-word">Kontekst</div>
+      </div>
+      <div class="f-op">+</div>
+      <div class="f-part">
+        <div class="f-label">Trin 3</div>
+        <div class="f-word">Opgave</div>
+      </div>
+      <div class="f-op">+</div>
+      <div class="f-part">
+        <div class="f-label">Trin 4</div>
+        <div class="f-word">Format</div>
+      </div>
+      <div class="f-op">=</div>
+      <div class="f-result">
+        <div class="f-label">Resultat</div>
+        <div class="f-word">God prompt ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ROW 2: DÅRLIG / GOD + TIP ─────────────────── -->
+  <div class="grid" style="margin-bottom:8px;">
+
+    <div class="section">
+      <div class="section-header">Dårlig vs. god prompt</div>
+      <div class="prompt-box prompt-bad">
+        <div class="prompt-label">❌ Dårlig</div>
+        <div class="prompt-text">skriv en mail</div>
+      </div>
+      <div class="prompt-box prompt-good">
+        <div class="prompt-label">✅ God</div>
+        <div class="prompt-text">
+          Du er en professionel assistent [Rolle].
+          Jeg skal følge op på et møde med en kunde [Kontekst].
+          Skriv en kort, venlig mail og foreslå to datoer til næste møde [Opgave].
+          Max 80 ord, uformel tone [Format].
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Kraftfulde tricks</div>
+      <ul class="clean">
+        <li>
+          <span class="icon">⭐</span>
+          <span><strong>Stil mig tre spørgsmål først</strong> – ChatGPT interviewer dig og skriver derefter noget meget mere præcist.</span>
+        </li>
+        <li>
+          <span class="icon">🔁</span>
+          <span><strong>Bed om varianter</strong> – "Giv mig tre versioner af det: én formel, én uformel, én kort."</span>
+        </li>
+        <li>
+          <span class="icon">🎭</span>
+          <span><strong>Giv en rolle</strong> – "Du er en erfaren [X]..." giver langt bedre svar.</span>
+        </li>
+        <li>
+          <span class="icon">📐</span>
+          <span><strong>Bed om format</strong> – "Skriv det som en liste / tabel / mail / bullet points."</span>
+        </li>
+        <li>
+          <span class="icon">🧩</span>
+          <span><strong>Gentag og juster</strong> – "Gør det kortere / mere formelt / mere konkret."</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ── ROW 3: 5 STARTPROMPTS ──────────────────────── -->
+  <div class="section full-width" style="margin-bottom:8px;">
+    <div class="section-header">5 prompts der virker — prøv dem i aften</div>
+    <div class="grid-3">
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">📧 Skriv en mail</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">"Du er en venlig kollega. Skriv en opfølgningsmail til [navn] efter vores møde i dag. Ton: professionel men varm. Max 80 ord."</p>
+      </div>
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">📋 Planlæg ugen</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">"Hjælp mig planlægge min arbejdsuge. Jeg har: [opgaver]. Lav en dag-til-dag plan man–fre med fokus på det vigtigste."</p>
+      </div>
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">🧠 Forklar simpelt</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">"Forklar [svært emne] som om jeg er 12 år gammel. Brug eksempler fra hverdagen."</p>
+      </div>
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">🍽️ Aftensmad</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">"Du er en erfaren kok. Jeg har [ingredienser]. Giv mig 3 nemme retter under 30 min. Skriv som liste med fremgangsmåde."</p>
+      </div>
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">📢 Facebook-opslag</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">"Du er social media manager. Skriv et Instagram-opslag om [emne]. Tone: varm og indbydende. Max 100 ord. 3 emojier."</p>
+      </div>
+
+      <div>
+        <p style="font-weight:700;font-size:8px;color:var(--navy);">📄 Forstå et dokument</p>
+        <p style="font-size:8px;font-style:italic;color:var(--grey);margin-top:2px;">[Upload PDF] "Forklar dette dokument i punktform. Hvad er de tre vigtigste ting jeg bør vide?"</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── ROW 4: FEJL + FUNKTIONER ──────────────────── -->
+  <div class="grid" style="margin-bottom:8px;">
+
+    <div class="section">
+      <div class="section-header">3 almindelige fejl at undgå</div>
+      <ul class="clean">
+        <li>
+          <span class="icon">❌</span>
+          <span><strong>For kort prompt.</strong> "Hjælp mig" siger ingenting. Vær altid specifik.</span>
+        </li>
+        <li>
+          <span class="icon">❌</span>
+          <span><strong>Accepter det første svar.</strong> ChatGPT er en samtale – bed den om at forbedre, forkorte eller omformulere.</span>
+        </li>
+        <li>
+          <span class="icon">❌</span>
+          <span><strong>Stol blindt på fakta.</strong> ChatGPT kan tage fejl på tal og datoer. Tjek altid vigtige fakta.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section-dark">
+      <div class="section-header">Vigtige funktioner</div>
+      <ul class="clean">
+        <li><span class="icon">⚙️</span><span><strong>Custom instructions</strong> – Klik profilbillede → Tilpas ChatGPT</span></li>
+        <li><span class="icon">📁</span><span><strong>Projekter</strong> – Saml chats, filer og kontekst ét sted</span></li>
+        <li><span class="icon">📎</span><span><strong>Upload filer</strong> – PDF, Word, Excel → stil spørgsmål</span></li>
+        <li><span class="icon">🖼️</span><span><strong>Generer billeder</strong> – Beskriv hvad du vil se</span></li>
+        <li><span class="icon">🎙️</span><span><strong>Voice mode</strong> – Tal med ChatGPT (mobilapp)</span></li>
+        <li><span class="icon">🔬</span><span><strong>Deep research</strong> – Grundig analyse med kilder (Plus)</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ── ROW 5: ØVELSER ─────────────────────────────── -->
+  <div class="section full-width" style="margin-bottom:8px;">
+    <div class="section-header">Prøv det selv — tre opgaver til i aften</div>
+    <div class="grid-3">
+      <div class="challenge">
+        <div class="challenge-num">01</div>
+        <div class="challenge-title">Skriv til din nabo</div>
+        <div class="challenge-text">"Du er en høflig nabo. Skriv en invitation til min nabo om at vi holder havefest lørdag kl. 14. Tone: varm og uformel."</div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-num">02</div>
+        <div class="challenge-title">Planlæg din næste uge</div>
+        <div class="challenge-text">"Hjælp mig planlægge min arbejdsuge. Jeg har: [dine opgaver]. Lav en dag-til-dag plan fra mandag til fredag."</div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-num">03</div>
+        <div class="challenge-title">Forklar noget svært</div>
+        <div class="challenge-text">"Forklar [vælg et emne] som om jeg er 12 år gammel. Brug eksempler fra hverdagen og hold det under 100 ord."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ROW 6: TOP RÅD ─────────────────────────────── -->
+  <div class="section full-width" style="margin-bottom:8px;">
+    <div class="section-header">Fem råd der gør forskellen</div>
+    <div class="grid">
+      <div>
+        <div class="tip-row">
+          <div class="tip-num">1</div>
+          <div class="tip-text"><strong>Vær specifik.</strong> Jo mere kontekst, desto bedre svar. Brug formlen: Rolle + Kontekst + Opgave + Format.</div>
+        </div>
+        <div class="tip-row">
+          <div class="tip-num">2</div>
+          <div class="tip-text"><strong>Bed om at blive spurgt.</strong> Afslut med "Stil mig tre spørgsmål først" – svaret bliver meget mere præcist.</div>
+        </div>
+        <div class="tip-row">
+          <div class="tip-num">3</div>
+          <div class="tip-text"><strong>Sæt custom instructions op.</strong> Fortæl ChatGPT hvem du er én gang – spar forklaringer i hver samtale.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tip-row">
+          <div class="tip-num">4</div>
+          <div class="tip-text"><strong>Brug projekter.</strong> Opret ét projekt pr. emne og saml al kontekst dér – ChatGPT husker det.</div>
+        </div>
+        <div class="tip-row">
+          <div class="tip-num">5</div>
+          <div class="tip-text"><strong>Øv dig dagligt.</strong> 5 minutter om dagen giver mere end tre timers teori. Start med ét spørgsmål i morgen tidlig.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong style="color:var(--navy);">Kom i gang:</strong><br>
+      💬 chat.openai.com &nbsp;·&nbsp; 📱 ChatGPT-appen (App Store / Google Play)<br>
+      🎓 YouTube: søg "ChatGPT dansk begynder"
+    </div>
+    <div class="footer-right">
+      <div class="qr-placeholder">QR<br>kode</div>
+    </div>
+    <div class="footer-right" style="text-align:right;align-self:flex-end;">
+      <div style="font-size:8px;color:var(--navy);font-weight:700;">UNObanegaard</div>
+      <div style="font-size:7px;color:var(--grey);">Kaffebar &amp; Vinbar · 20. maj 2025</div>
+    </div>
+  </div>
+
+</body>
+</html>

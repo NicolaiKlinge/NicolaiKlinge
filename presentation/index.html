@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaffe &amp; ChatGPT – UNObanegaard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/white.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 01 · TITELSIDE
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="title-slide">
+    <div class="uno-wordmark">UNO<span>banegaard</span></div>
+    <div class="uno-submark">KAFFEBAR &amp; VINBAR</div>
+    <h1 style="color:white;font-size:3.6em;margin-bottom:0.2em;">KAFFE &amp;<br>ChatGPT</h1>
+    <p class="title-tagline">Bliv ChatGPT-mester på en eftermiddag</p>
+    <div class="title-meta">
+      <span>📅&nbsp; Onsdag den 20. maj</span>
+      <span>🕓&nbsp; 16.00 – 17.30</span>
+      <span>📍&nbsp; UNObanegaard</span>
+    </div>
+  </div>
+  <aside class="notes">
+    Velkomst. Præsenter dig selv. Fortæl at vi i dag skal lære ChatGPT fra bunden – med praktiske eksempler og live demoer. Alle niveauer er velkomne.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 02 · DAGENS PROGRAM
+═══════════════════════════════════════════════════════ -->
+<section>
+  <h2>Dagens program</h2>
+  <div class="program-grid">
+    <div class="program-item">
+      <div class="program-num">01</div>
+      <div class="program-title">Hvad er ChatGPT?</div>
+      <div class="program-time">Teori + neural netværk</div>
+    </div>
+    <div class="program-item">
+      <div class="program-num">02</div>
+      <div class="program-title">Personlige indstillinger</div>
+      <div class="program-time">Tilpas din assistent</div>
+    </div>
+    <div class="program-item">
+      <div class="program-num">03</div>
+      <div class="program-title">Chats &amp; prompts</div>
+      <div class="program-time">Dårlig → God prompt</div>
+    </div>
+    <div class="program-item">
+      <div class="program-num">04</div>
+      <div class="program-title">Projekter, filer &amp; Canvas</div>
+      <div class="program-time">Organiser dit arbejde</div>
+    </div>
+    <div class="program-item">
+      <div class="program-num">05</div>
+      <div class="program-title">Billeder, voice &amp; agenter</div>
+      <div class="program-time">De kraftfulde funktioner</div>
+    </div>
+    <div class="program-item">
+      <div class="program-num">06</div>
+      <div class="program-title">Din tur</div>
+      <div class="program-time">Øv dig + spørgsmål</div>
+    </div>
+  </div>
+  <aside class="notes">
+    Giv et hurtigt overblik over programmet. Understreg at der er masser af live demoer undervejs – vi lærer ved at gøre.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 03 · HVAD ER CHATGPT? — DE 4 TING
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Hvad er ChatGPT?</div>
+  <h2>Fire ting ChatGPT kan</h2>
+  <div class="card-grid-2">
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>Forstå</h3>
+      <p>Forklar breve, kontrakter, opskrifter, regler og svære tekster på almindeligt dansk.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">✍️</span>
+      <h3>Skabe</h3>
+      <p>Skriv mails, opslag, invitationer, idéer, billeder og præsentationsudkast.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>Strukturere</h3>
+      <p>Lav planer, lister, mødeagendaer, arbejdsgange og beslutningsoversigter.</p>
+    </div>
+    <div class="card card-accent">
+      <span class="card-icon">⚡</span>
+      <h3>Handle</h3>
+      <p>Brug apps, sæt påmindelser, automatisér opgaver – når du er klar til næste niveau.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    Dette er det vigtigste slide. Sørg for at alle forstår disse fire kategorier. De er et praktisk kompas til resten af sessionen.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 04 · NEURAL NETVÆRK ANIMATION
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Hvad er ChatGPT?</div>
+  <h2>Hvad sker der inde i ChatGPT?</h2>
+  <p style="font-size:0.65em;color:var(--uno-grey);margin-bottom:8px;">
+    Du skriver en prompt → milliarder af forbindelser beregner et svar → output på et splitsekund
+  </p>
+  <div class="neural-wrapper">
+    <svg class="neural-net" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ── Layer labels ── -->
+      <text x="75"  y="18" class="nn-label">Input</text>
+      <text x="230" y="18" class="nn-label">Skjult lag 1</text>
+      <text x="390" y="18" class="nn-label">Skjult lag 2</text>
+      <text x="550" y="18" class="nn-label">Skjult lag 3</text>
+      <text x="700" y="18" class="nn-label">Output</text>
+
+      <!-- ── Connections: Input → H1 ── -->
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="85"  x2="210" y2="65"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="85"  x2="210" y2="115"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="85"  x2="210" y2="165"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="85"  x2="210" y2="215"/>
+      <line class="nn-conn nn-conn-anim" x1="75"  y1="150" x2="210" y2="65"/>
+      <line class="nn-conn nn-conn-anim" x1="75"  y1="150" x2="210" y2="115"/>
+      <line class="nn-conn nn-conn-anim" x1="75"  y1="150" x2="210" y2="165"/>
+      <line class="nn-conn nn-conn-anim" x1="75"  y1="150" x2="210" y2="215"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="215" x2="210" y2="65"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="215" x2="210" y2="115"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="215" x2="210" y2="165"/>
+      <line class="nn-conn nn-conn-anim" x1="95"  y1="215" x2="210" y2="215"/>
+
+      <!-- ── Connections: H1 → H2 ── -->
+      <line class="nn-conn nn-conn-anim" x1="250" y1="65"  x2="370" y2="65"  style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="65"  x2="370" y2="115" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="65"  x2="370" y2="165" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="65"  x2="370" y2="215" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="115" x2="370" y2="65"  style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="115" x2="370" y2="115" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="115" x2="370" y2="165" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="115" x2="370" y2="215" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="165" x2="370" y2="65"  style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="165" x2="370" y2="115" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="165" x2="370" y2="165" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="165" x2="370" y2="215" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="215" x2="370" y2="65"  style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="215" x2="370" y2="115" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="215" x2="370" y2="165" style="animation-delay:0.3s"/>
+      <line class="nn-conn nn-conn-anim" x1="250" y1="215" x2="370" y2="215" style="animation-delay:0.3s"/>
+
+      <!-- ── Connections: H2 → H3 ── -->
+      <line class="nn-conn nn-conn-anim" x1="410" y1="65"  x2="530" y2="85"  style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="65"  x2="530" y2="150" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="65"  x2="530" y2="215" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="115" x2="530" y2="85"  style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="115" x2="530" y2="150" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="115" x2="530" y2="215" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="165" x2="530" y2="85"  style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="165" x2="530" y2="150" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="165" x2="530" y2="215" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="215" x2="530" y2="85"  style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="215" x2="530" y2="150" style="animation-delay:0.6s"/>
+      <line class="nn-conn nn-conn-anim" x1="410" y1="215" x2="530" y2="215" style="animation-delay:0.6s"/>
+
+      <!-- ── Connections: H3 → Output ── -->
+      <line class="nn-conn nn-conn-anim" x1="565" y1="85"  x2="680" y2="85"  style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="85"  x2="680" y2="150" style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="85"  x2="680" y2="215" style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="150" x2="680" y2="85"  style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="150" x2="680" y2="150" style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="150" x2="680" y2="215" style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="215" x2="680" y2="85"  style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="215" x2="680" y2="150" style="animation-delay:0.9s"/>
+      <line class="nn-conn nn-conn-anim" x1="565" y1="215" x2="680" y2="215" style="animation-delay:0.9s"/>
+
+      <!-- ── Input nodes (3) ── -->
+      <circle cx="75" cy="85"  r="22" class="nn-node nn-node-input nn-input-anim"/>
+      <circle cx="75" cy="150" r="22" class="nn-node nn-node-input nn-input-anim" style="animation-delay:0.15s"/>
+      <circle cx="75" cy="215" r="22" class="nn-node nn-node-input nn-input-anim" style="animation-delay:0.3s"/>
+      <text x="75" y="89"  text-anchor="middle" style="font-size:14px;dominant-baseline:middle;">👤</text>
+      <text x="75" y="154" text-anchor="middle" style="font-size:14px;dominant-baseline:middle;">👤</text>
+      <text x="75" y="219" text-anchor="middle" style="font-size:14px;dominant-baseline:middle;">👤</text>
+
+      <!-- ── Hidden layer 1 (4 nodes) ── -->
+      <circle cx="230" cy="65"  r="16" class="nn-node nn-node-hidden nn-h1-anim"/>
+      <circle cx="230" cy="115" r="16" class="nn-node nn-node-hidden nn-h1-anim" style="animation-delay:0.1s"/>
+      <circle cx="230" cy="165" r="16" class="nn-node nn-node-hidden nn-h1-anim" style="animation-delay:0.2s"/>
+      <circle cx="230" cy="215" r="16" class="nn-node nn-node-hidden nn-h1-anim" style="animation-delay:0.3s"/>
+
+      <!-- ── Hidden layer 2 (4 nodes) ── -->
+      <circle cx="390" cy="65"  r="16" class="nn-node nn-node-hidden nn-h2-anim"/>
+      <circle cx="390" cy="115" r="16" class="nn-node nn-node-hidden nn-h2-anim" style="animation-delay:0.1s"/>
+      <circle cx="390" cy="165" r="16" class="nn-node nn-node-hidden nn-h2-anim" style="animation-delay:0.2s"/>
+      <circle cx="390" cy="215" r="16" class="nn-node nn-node-hidden nn-h2-anim" style="animation-delay:0.3s"/>
+
+      <!-- ── Hidden layer 3 (3 nodes) ── -->
+      <circle cx="550" cy="85"  r="16" class="nn-node nn-node-hidden nn-h3-anim"/>
+      <circle cx="550" cy="150" r="16" class="nn-node nn-node-hidden nn-h3-anim" style="animation-delay:0.15s"/>
+      <circle cx="550" cy="215" r="16" class="nn-node nn-node-hidden nn-h3-anim" style="animation-delay:0.3s"/>
+
+      <!-- ── Output nodes (3) ── -->
+      <circle cx="700" cy="85"  r="22" class="nn-node nn-node-output nn-out-anim"/>
+      <circle cx="700" cy="150" r="22" class="nn-node nn-node-output nn-out-anim" style="animation-delay:0.2s"/>
+      <circle cx="700" cy="215" r="22" class="nn-node nn-node-output nn-out-anim" style="animation-delay:0.4s"/>
+
+      <!-- Output icons -->
+      <text x="700" y="89"  text-anchor="middle" style="font-size:13px;fill:white;dominant-baseline:middle;">🔊</text>
+      <text x="700" y="154" text-anchor="middle" style="font-size:13px;fill:white;dominant-baseline:middle;">🎨</text>
+      <text x="700" y="219" text-anchor="middle" style="font-size:13px;fill:white;dominant-baseline:middle;">📝</text>
+
+      <!-- Output labels -->
+      <text x="730" y="85"  class="nn-output-label">Lyd (oversat til engelsk)</text>
+      <text x="730" y="150" class="nn-output-label">Tegning / billede</text>
+      <text x="730" y="215" class="nn-output-label">Tekst på dansk</text>
+
+      <!-- "Din prompt" label -->
+      <text x="75" y="252" text-anchor="middle" style="font-size:10px;fill:var(--uno-grey);font-style:italic;">Din dårlige prompt</text>
+    </svg>
+  </div>
+  <p style="font-size:0.55em;color:var(--uno-grey);text-align:center;margin-top:8px;">
+    Milliarder af parametre – trænet på al verdens tekst – afgør hvad svaret bliver
+  </p>
+  <aside class="notes">
+    Forklar at ChatGPT er et stort neuralt netværk. Tre input-personer repræsenterer prompten der ankommer. Den bearbejdes gennem lag af beregninger og ender som lyd, billede eller tekst. Jo bedre prompt ind → jo bedre output ud. Det er hele pointen.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 05 · CHATGPT ER IKKE GOOGLE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Hvad er ChatGPT?</div>
+  <h2>ChatGPT er ikke Google</h2>
+  <div class="two-col">
+    <div>
+      <h3>Google finder</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🔗</span>Links til hjemmesider</li>
+        <li><span class="li-icon">📰</span>Aktuelle nyheder</li>
+        <li><span class="li-icon">🗺️</span>Fakta og priser</li>
+      </ul>
+    </div>
+    <div>
+      <h3>ChatGPT gør</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🧠</span>Forstår hvad du mener</li>
+        <li><span class="li-icon">✍️</span>Skriver og omformulerer</li>
+        <li><span class="li-icon">💬</span>Husker samtalen og følger op</li>
+        <li><span class="li-icon">🎯</span>Tilpasser sig din kontekst</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote-box mt-md">
+    ChatGPT er ikke en søgemaskine – det er en samtale med en klog assistent, der husker hvad I har talt om.
+  </div>
+  <aside class="notes">
+    Mange begyndere forventer Google. Understreg at ChatGPT ikke er søgning – det er dialog. Det ændrer fundamentalt hvordan man bruger det.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 06 · PERSONLIGE INDSTILLINGER
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Personlige indstillinger</div>
+  <h2>Tilpas din assistent</h2>
+  <div class="card-grid-3">
+    <div class="card">
+      <span class="card-icon">⚙️</span>
+      <h3>Brugerdefinerede instruktioner</h3>
+      <p>Fortæl ChatGPT hvem du er og hvordan du vil have svar – én gang, for altid.</p>
+      <div class="mt-sm" style="background:var(--uno-cream);border-radius:6px;padding:10px;font-size:0.58em;font-style:italic;color:var(--uno-grey);">
+        "Svar mig kort og praktisk. Jeg er selvstændig og vil have konkrete forslag frem for lange forklaringer."
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎭</span>
+      <h3>Tone og personlighed</h3>
+      <p>Juster stilen – formel, venlig, teknisk eller simpel. ChatGPT tilpasser sig dig.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>Hukommelse</h3>
+      <p>ChatGPT kan huske dine præferencer på tværs af samtaler. Du bestemmer hvad der gemmes.</p>
+    </div>
+  </div>
+  <div class="quote-box mt-md">
+    Jo bedre ChatGPT kender din kontekst – desto mindre skal du forklare hver gang.
+  </div>
+  <aside class="notes">
+    Vis menuen i ChatGPT: Klik på profilbillede → Tilpas ChatGPT. Forklar custom instructions – det er som at give din nye assistent en grundig briefing første dag.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 07 · DEMO: PERSONLIGE INDSTILLINGER
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="demo-slide-content">
+    <div class="demo-marker">🔴 Live demo #1</div>
+    <h2 style="color:white;">Vi sætter din assistent op</h2>
+    <div class="demo-prompt-preview">
+      "Svar mig altid på dansk. Jeg er [din beskrivelse]. Svar kort og konkret. Undgå lange forklaringer."
+    </div>
+    <div class="demo-steps mt-md">
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div>Klik på dit profilbillede øverst til højre</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div>Vælg <strong style="color:white;">Tilpas ChatGPT</strong></div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div>Skriv dine instruktioner i boksen – og gem</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">4</div>
+        <div>Åbn en ny chat og se forskellen med det samme</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Åbn ChatGPT live. Gå til indstillinger og sæt custom instructions op live foran publikum. Spørg derefter noget simpelt for at vise at tonen nu er anderledes.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 08 · CHATS – DEN DÅRLIGE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Chats og prompts</div>
+  <h2>Den dårlige prompt</h2>
+  <div class="prompt-compare">
+    <div class="prompt-box prompt-bad">
+      <div class="prompt-label">❌ Dårlig</div>
+      <p class="prompt-text">hjælp mig</p>
+      <p class="prompt-why">ChatGPT ved ikke hvem du er, hvad du skal bruge, eller hvad et godt svar ser ud som.</p>
+    </div>
+    <div class="prompt-box" style="background:var(--uno-cream);border-left:5px solid var(--uno-grey-light);border-radius:12px;padding:24px 22px;">
+      <div class="prompt-label" style="color:var(--uno-grey);">💬 ChatGPT svarer:</div>
+      <p class="prompt-text" style="color:var(--uno-grey);">
+        "Selvfølgelig! Hvad kan jeg hjælpe dig med? Er det arbejde, personligt, et projekt...?"
+      </p>
+      <p class="prompt-why">Spilder tid. Du ender med at forklare det alligevel.</p>
+    </div>
+  </div>
+  <div class="tag-row mt-md">
+    <span class="tag">Ingen rolle</span>
+    <span class="tag">Ingen kontekst</span>
+    <span class="tag">Ingen opgave</span>
+    <span class="tag">Intet format</span>
+  </div>
+  <aside class="notes">
+    Start med at vise dette slide INDEN du viser den gode version. Spørg publikum: "Hvad mangler der?" – lad dem gætte.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 09 · CHATS – DEN BEDRE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Chats og prompts</div>
+  <h2>Den bedre prompt</h2>
+  <div class="prompt-compare">
+    <div class="prompt-box prompt-bad">
+      <div class="prompt-label">❌ Dårlig</div>
+      <p class="prompt-text">Skriv en mail.</p>
+    </div>
+    <div class="prompt-box prompt-good">
+      <div class="prompt-label">✅ Bedre</div>
+      <p class="prompt-text">
+        Skriv en venlig mail til en kunde, hvor jeg følger op på vores møde og foreslår to datoer til næste møde.
+      </p>
+      <p class="prompt-why">Nu ved ChatGPT: hvem modtageren er, tonen, formålet og hvad svaret skal indeholde.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis fremgangen. Understreg at vi stadig kan gøre det endnu bedre – det er næste slide.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 10 · CHATS – DEN STÆRKE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Chats og prompts</div>
+  <h2>Den stærke prompt</h2>
+  <div class="prompt-box prompt-good" style="margin-top:16px;">
+    <div class="prompt-label">⭐ Stærk</div>
+    <p class="prompt-text" style="font-size:0.75em;">
+      Du er min personlige sparringspartner. Hjælp mig med at skrive en kort, personlig og professionel mail til en kunde, jeg har mødt to gange. Formålet er at få et nyt møde i kalenderen. <strong>Stil mig tre spørgsmål først</strong>, så du kan skrive noget der passer præcist til situationen.
+    </p>
+  </div>
+  <div class="card-grid-4 mt-md">
+    <div class="card" style="border-left:4px solid var(--good-green);">
+      <p style="font-size:0.6em;margin:0;font-weight:700;">🎭 Rolle</p>
+      <p style="font-size:0.58em;margin:4px 0 0;">Sparringspartner</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--good-green);">
+      <p style="font-size:0.6em;margin:0;font-weight:700;">🗂️ Kontekst</p>
+      <p style="font-size:0.58em;margin:4px 0 0;">Kunde, mødt 2× før</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--good-green);">
+      <p style="font-size:0.6em;margin:0;font-weight:700;">🎯 Opgave</p>
+      <p style="font-size:0.58em;margin:4px 0 0;">Ny møde-invitation</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--good-green);">
+      <p style="font-size:0.6em;margin:0;font-weight:700;">📄 Format</p>
+      <p style="font-size:0.58em;margin:4px 0 0;">Kort og personlig</p>
+    </div>
+  </div>
+  <aside class="notes">
+    Fremhæv "Stil mig tre spørgsmål først" – det er et kraftfuldt trick. ChatGPT interviewer dig og skriver derefter noget meget mere præcist. Det er samarbejde, ikke kommando.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 11 · DEN GYLDNE FORMEL
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Chats og prompts</div>
+  <h2>Den gyldne formel</h2>
+  <div class="formula-box">
+    <div class="formula-part">
+      <div class="f-label">Trin 1</div>
+      <div class="f-word">Rolle</div>
+    </div>
+    <div class="formula-plus">+</div>
+    <div class="formula-part">
+      <div class="f-label">Trin 2</div>
+      <div class="f-word">Kontekst</div>
+    </div>
+    <div class="formula-plus">+</div>
+    <div class="formula-part">
+      <div class="f-label">Trin 3</div>
+      <div class="f-word">Opgave</div>
+    </div>
+    <div class="formula-plus">+</div>
+    <div class="formula-part">
+      <div class="f-label">Trin 4</div>
+      <div class="f-word">Format</div>
+    </div>
+    <div class="formula-equals">=</div>
+    <div class="formula-result">
+      <div class="f-label">Resultat</div>
+      <div class="f-word">God prompt</div>
+    </div>
+  </div>
+  <div class="card-grid-2 mt-md">
+    <div class="card">
+      <p style="font-size:0.6em;"><strong>Eksempel:</strong><br>
+      "Du er en erfaren kok [Rolle]. Jeg har kylling, pasta og fløde derhjemme [Kontekst]. Giv mig 3 nemme aftensmadsretter på under 30 min [Opgave]. Skriv som liste med ingredienser og fremgangsmåde [Format]."</p>
+    </div>
+    <div class="card">
+      <p style="font-size:0.6em;"><strong>Husk:</strong><br>
+      Du behøver ikke altid alle fire. Men jo mere du giver ChatGPT – desto bedre svar får du tilbage.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    Dette er det vigtigste slide i hele sessionen. Brug god tid her. Formulen er nem at huske og gælder for alle typer prompts.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 12 · DEMO: PROMPT LIVE
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="demo-slide-content">
+    <div class="demo-marker">🔴 Live demo #2</div>
+    <h2 style="color:white;">Fra dårlig til god – live</h2>
+    <div class="demo-prompt-preview">
+      Dårlig: "skriv noget til facebook"<br><br>
+      God: "Du er social media manager for UNObanegaard kaffebar i [by]. Skriv et varmt og indbydende Facebook-opslag om vores Kaffe &amp; ChatGPT event i aften kl 16. Tone: hyggelig og nysgerrig. Max 100 ord. Tilføj 3 relevante emojier."
+    </div>
+    <div class="demo-steps mt-md">
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div>Skriv den dårlige version – vis svaret</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div>Tilføj rolle, kontekst, opgave og format – send igen</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div>Sammenlign de to svar side om side</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Send begge prompts live og vis outputtet. Spørg publikum: "Hvilken version ville I bruge?" – svaret er indlysende og forankrer budskabet.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 13 · PROJEKTER – INTRO
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Projekter</div>
+  <h2>Projekter i ChatGPT</h2>
+  <div class="quote-box">
+    Hvis en chat er en samtale – så er et projekt et ringbind med hjerne.
+  </div>
+  <div class="two-col mt-md">
+    <div>
+      <h3>Hvad kan et projekt?</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">📁</span>Saml chats, filer og instruktioner ét sted</li>
+        <li><span class="li-icon">🧠</span>ChatGPT husker konteksten på tværs af samtaler</li>
+        <li><span class="li-icon">🛠️</span>Brug Canvas, billeder og web-søgning inde i projektet</li>
+        <li><span class="li-icon">👥</span>Del med andre – I arbejder i samme kontekst</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Eksempler på projekter</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🏠</span><strong>Familie:</strong> Madplaner, ferie, pakkelister</li>
+        <li><span class="li-icon">💼</span><strong>Arbejde:</strong> Kunde-X – mails, tilbud, noter</li>
+        <li><span class="li-icon">🏛️</span><strong>Forening:</strong> Vedtægter, referater, dagsordener</li>
+        <li><span class="li-icon">☕</span><strong>UNObanegaard:</strong> Events, opslag, idéer</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    Projekter er en game-changer for folk der bruger ChatGPT til mere end ét formål. Vis knappen i venstre side (+ Nyt projekt).
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 14 · DEMO: PROJEKT
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="demo-slide-content">
+    <div class="demo-marker">🔴 Live demo #3</div>
+    <h2 style="color:white;">Opret et projekt live</h2>
+    <div class="demo-prompt-preview">
+      Projekt: "UNObanegaard – Events og opslag"<br>
+      Instruktion: "Du hjælper med at skrive indhold til UNObanegaard kaffebar. Tonen er varm, hyggelig og personlig. Kunderne er lokale stamgæster."
+    </div>
+    <div class="demo-steps mt-md">
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div>Klik + Nyt projekt i venstre menu</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div>Navngiv det og skriv en projektinstruktion</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div>Start en chat inde i projektet – og mærk forskellen</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis hele flowet live. Opret projekt, tilføj instruktion, start en chat og stil det samme spørgsmål som tidligere – publikum kan tydeligt se at svaret er mere præcist og kontekstuelt.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 15 · FILER OG DOKUMENTER
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Filer og dokumenter</div>
+  <h2>Upload og forstå dokumenter</h2>
+  <p style="font-size:0.68em;color:var(--uno-grey);">Upload en fil → stil et spørgsmål → få svaret på sekunder</p>
+  <div class="two-col mt-sm">
+    <div>
+      <h3>Hvad kan du spørge om?</h3>
+      <ul class="step-list">
+        <li><span class="step-num">1</span>Giv mig de vigtigste pointer</li>
+        <li><span class="step-num">2</span>Hvad skal jeg være opmærksom på?</li>
+        <li><span class="step-num">3</span>Skriv det om til almindeligt dansk</li>
+        <li><span class="step-num">4</span>Lav en tjekliste ud fra dokumentet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Eksempler fra hverdagen</h3>
+      <div class="tag-row">
+        <span class="tag">📄 Lejekontrakt</span>
+        <span class="tag">🔨 Håndværkertilbud</span>
+        <span class="tag">🏫 Skolebrev</span>
+        <span class="tag">📊 Mødereferat</span>
+        <span class="tag">🏛️ Kommunebrev</span>
+        <span class="tag">🍝 Opskrift</span>
+        <span class="tag">🏦 Bankdokument</span>
+        <span class="tag">📑 Kontrakt</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Understreg at ChatGPT kan "læse" PDF, Word og mange andre filformater. Det sparer en enorm mængde tid. Den første "aha-oplevelse" for mange.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 16 · DEMO: UPLOAD DOKUMENT
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="demo-slide-content">
+    <div class="demo-marker">🔴 Live demo #4</div>
+    <h2 style="color:white;">Upload et dokument live</h2>
+    <div class="demo-prompt-preview">
+      [Upload en PDF – fx en huslejekontrakt eller et kommunebrev]<br><br>
+      "Forklar dette dokument til mig i punktform. Fremhæv de tre vigtigste ting jeg bør vide, og skriv det i et sprog som om jeg er 14 år."
+    </div>
+    <div class="demo-steps mt-md">
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div>Klik på 📎 (paperclip) i chat-feltet</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div>Upload dokumentet (PDF, Word, Excel)</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div>Stil dit spørgsmål – og se svaret komme</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Forbered et dokument på forhånd – et huslejekontrakt eller lignende. Upload det live og stil spørgsmålet. Publikum vil blive imponeret.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 17 · CANVAS
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Canvas</div>
+  <h2>Canvas – til de længere tekster</h2>
+  <div class="quote-box">
+    Når teksten bliver længere end en chatbesked – brug Canvas.
+  </div>
+  <div class="card-grid-3 mt-md">
+    <div class="card">
+      <span class="card-icon">📧</span>
+      <h3>Mailkladder</h3>
+      <p>Rediger, tilpas og forfin uden at starte forfra.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📢</span>
+      <h3>Opslag og tekster</h3>
+      <p>Facebook, Instagram, LinkedIn – skriv og justér direkte.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>CV og ansøgninger</h3>
+      <p>Byg dokumenter op i samarbejde med ChatGPT.</p>
+    </div>
+  </div>
+  <p class="mt-sm small text-grey">Canvas åbner i højre panel – du kan markere tekst og bede ChatGPT om at ændre netop den del.</p>
+  <aside class="notes">
+    Canvas er ChatGPT's "Word-dokument". Vis kort hvordan det åbner. Det er særligt nyttigt til tekstgenerering der kræver flere runder.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 18 · BILLEDER – FORSTÅ
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Billeder</div>
+  <h2>Forstå billeder med ChatGPT</h2>
+  <p style="font-size:0.68em;color:var(--uno-grey);">Upload et billede og stil et spørgsmål om det</p>
+  <div class="card-grid-2 mt-sm">
+    <div class="card">
+      <span class="card-icon">🔍</span>
+      <h3>Analyser</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">▪️</span>"Hvad ser du på dette billede?"</li>
+        <li><span class="li-icon">▪️</span>"Hvad kan forbedres her?"</li>
+        <li><span class="li-icon">▪️</span>"Lav en tekst til dette billede"</li>
+        <li><span class="li-icon">▪️</span>"Hvad koster den her ret ca.?"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-icon">📸</span>
+      <h3>Praktisk brug</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🧾</span>Foto af en faktura eller kvittering</li>
+        <li><span class="li-icon">📍</span>Foto af et skilt eller en menu</li>
+        <li><span class="li-icon">🌱</span>Foto af en plante – "hvad er det?"</li>
+        <li><span class="li-icon">🏠</span>Foto af skader – "hvad er problemet?"</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    Upload et tilfældigt billede live – fx et foto af kaffebaren eller menuen fra UNObanegaard. Spørg "beskriv dette billede og skriv et Instagram-tekst til det."
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 19 · BILLEDER – SKAB
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Billeder</div>
+  <h2>Skab billeder med ChatGPT</h2>
+  <p style="font-size:0.68em;color:var(--uno-grey);">Beskriv hvad du vil se – og ChatGPT genererer det</p>
+  <div class="card-grid-3 mt-sm">
+    <div class="card">
+      <span class="card-icon">📮</span>
+      <h3>Invitationer</h3>
+      <p>Lav en visuel invitation til dit næste arrangement.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📱</span>
+      <h3>Opslag</h3>
+      <p>Instagram- eller Facebook-billeder til din virksomhed.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <h3>Idéudvikling</h3>
+      <p>Moodboards, produktmockups og konceptvisualiseringer.</p>
+    </div>
+  </div>
+  <div class="quote-box mt-md">
+    Billeder er ikke kun sjov – det er idéudvikling, markedsføring og visuel kommunikation.
+  </div>
+  <aside class="notes">
+    Forklar kort at man skal beskrive stilen præcist. "Hyggelig dansk kaffebar, varmt lys, nordisk æstetik" giver et meget bedre resultat end bare "en kaffebar".
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 20 · DEMO: GENERER ET BILLEDE
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="demo-slide-content">
+    <div class="demo-marker">🔴 Live demo #5</div>
+    <h2 style="color:white;">Lav et billede til UNObanegaard</h2>
+    <div class="demo-prompt-preview">
+      "Lav et stemningsfuldt billede af en hyggelig dansk kaffebar med varmt lys, træborde og folk der nyder kaffe. Nordisk, minimalistisk stil. Egnet til et Instagram-opslag."
+    </div>
+    <div class="demo-steps mt-md">
+      <div class="demo-step">
+        <div class="demo-step-num">1</div>
+        <div>Åbn en ny chat i ChatGPT</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">2</div>
+        <div>Skriv billedprompt – klik send</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step-num">3</div>
+        <div>Juster: "Gør det mere hyggeligt" / "Tilføj et kaffe-ikon"</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis at man kan iterere på billedet. Publikum elsker denne del – det er næsten magisk for dem der ikke har prøvet det.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 21 · APPS OG CONNECTORS
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Apps og connectors</div>
+  <h2>Forbind ChatGPT til dine værktøjer</h2>
+  <p style="font-size:0.68em;color:var(--uno-grey);">Apps betyder at ChatGPT kan arbejde direkte med dine egne data – uden at du kopierer alt manuelt ind.</p>
+  <div class="card-grid-3 mt-sm">
+    <div class="card">
+      <span class="card-icon">📧</span>
+      <h3>Mail</h3>
+      <p>Gmail / Outlook: Find mails og skriv svarudkast direkte.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <h3>Kalender</h3>
+      <p>Google Calendar: Find ledige tider og planlæg møder.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📂</span>
+      <h3>Filer i skyen</h3>
+      <p>Google Drive, Dropbox, SharePoint: Find og brug dokumenter.</p>
+    </div>
+  </div>
+  <div class="quote-box mt-md">
+    Apps er ikke første skridt for alle. Lær ChatGPT at kende – så giver integrationer mening.
+  </div>
+  <aside class="notes">
+    Hold det jordnært. Apps/connectors er tilgængelige under "Udforsk GPT'er" eller via Indstillinger. Det kræver Plus-abonnement for de fleste avancerede integrationer.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 22 · PÅMINDELSER OG OPGAVER
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Påmindelser og opgaver</div>
+  <h2>ChatGPT der husker for dig</h2>
+  <p style="font-size:0.68em;color:var(--uno-grey);">ChatGPT er ikke kun reaktiv – du kan sætte opgaver til at køre automatisk.</p>
+  <div class="two-col mt-sm">
+    <div>
+      <h3>Enkeltgangspåmindelser</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">📌</span>"Mind mig om at følge op på Marian på fredag"</li>
+        <li><span class="li-icon">📌</span>"Påmind mig om at købe ind inden lørdag"</li>
+      </ul>
+      <h3 class="mt-md">Tilbagevendende opgaver</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🔁</span>"Hver søndag kl. 20:00 – lav en plan for min uge"</li>
+        <li><span class="li-icon">🔁</span>"Hver mandag morgen – mind mig om dagens vigtigste opgaver"</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-top:8px;">
+        <span class="card-icon">💡</span>
+        <h3>Tip</h3>
+        <p>Find dine aktive påmindelser under <strong>Schedules</strong> i ChatGPT-menuen – og rediger eller slet dem der.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis "Schedules" i menuen. Det er en ny funktion som mange ikke kender til. Det virker bedst med Plus. Det at ChatGPT kan agere proaktivt er en stor forskel fra "bare et chatværktøj".
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 23 · AGENT MODE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Agent mode</div>
+  <h2>Agent mode – ChatGPT der handler</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h3>Almindelig ChatGPT</h3>
+        <p>Hjælper dig med at tænke og skrive.</p>
+      </div>
+      <div class="card mt-sm">
+        <span class="card-icon">🤖</span>
+        <h3>Agent mode</h3>
+        <p>Kan <em>udføre</em> en opgave i flere trin – uden du behøver guide hvert skridt.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Hvad kan agenten?</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🌐</span>Undersøge hjemmesider og samle data</li>
+        <li><span class="li-icon">📁</span>Arbejde med filer og regneark</li>
+        <li><span class="li-icon">🔍</span>Research på tværs af mange kilder</li>
+        <li><span class="li-icon">📋</span>Udfylde formularer og redigere dokumenter</li>
+      </ul>
+      <div class="quote-box mt-md" style="font-size:0.65em;">
+        Agent mode er kraftfuldt – men det er ikke der man starter. Man starter med at lære at stille gode opgaver.
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Behold dette kort og enkelt. Agent mode er eksklusivt til Plus/Pro. Understreg at det er et "næste skridt" – ikke noget man behøver i dag.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 24 · DEEP RESEARCH
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Deep research</div>
+  <h2>Deep research – grundig analyse på minutter</h2>
+  <div class="card-grid-3 mt-sm">
+    <div class="card">
+      <span class="card-icon">💬</span>
+      <h3>Almindelig chat</h3>
+      <p>Hurtig sparring. Svar fra træningsdata.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔎</span>
+      <h3>Web-søgning</h3>
+      <p>Aktuelle oplysninger fra nettet – hurtigt.</p>
+    </div>
+    <div class="card card-accent">
+      <span class="card-icon">🔬</span>
+      <h3>Deep research</h3>
+      <p>Større undersøgelser med kilder, struktur og sammenfatning.</p>
+    </div>
+  </div>
+  <div class="two-col mt-md">
+    <div>
+      <h3>Eksempler</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🛒</span>Sammenlign tre produkter med priser</li>
+        <li><span class="li-icon">✈️</span>Research til en rejse</li>
+        <li><span class="li-icon">📈</span>Undersøg et marked eller en konkurrent</li>
+      </ul>
+    </div>
+    <div>
+      <div class="demo-marker" style="margin-top:8px;">🔴 Live demo #6</div>
+      <p class="small">"Lav en sammenligning af de tre bedste kaffemaskiner til under 2.000 kr. Inkluder fordele, ulemper og en anbefaling."</p>
+    </div>
+  </div>
+  <aside class="notes">
+    Kør deep research live – det tager 1-3 minutter. Mens det kører, forklar hvad der sker bag kulisserne. Publikum kan se "thinking" animationen.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 25 · VOICE MODE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Voice mode</div>
+  <h2>Tal med ChatGPT</h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size:0.7em;">For mange er det nemmere at <strong>tale</strong> end at skrive – og ChatGPT forstår dig.</p>
+      <div class="card mt-md">
+        <span class="card-icon">🎙️</span>
+        <h3>Tryk på mikrofonikonet</h3>
+        <p>Tilgængeligt i mobilappen og på web. Tal naturligt – ChatGPT svarer.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Hvornår er det nyttigt?</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🚶</span>Brainstorm på gåtur</li>
+        <li><span class="li-icon">🚗</span>Forbered et møde i bilen</li>
+        <li><span class="li-icon">💬</span>Øv en samtale eller præsentation</li>
+        <li><span class="li-icon">🌍</span>Træn et fremmedsprog</li>
+        <li><span class="li-icon">📖</span>Få forklaret noget mundtligt</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis voice mode live på mobil hvis muligt. Det er meget intuitivt og særligt relevant for folk der ikke er vant til at skrive lange prompts.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 26 · DATAANALYSE
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Dataanalyse</div>
+  <h2>Forstå dine tal med ChatGPT</h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size:0.68em;">Upload en Excel- eller CSV-fil og stil spørgsmål om tallene – ingen teknisk viden nødvendig.</p>
+      <h3 class="mt-md">Gode spørgsmål</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">📊</span>"Hvad viser disse tal?"</li>
+        <li><span class="li-icon">📉</span>"Find mønstre og anomalier"</li>
+        <li><span class="li-icon">✅</span>"Lav en kort konklusion"</li>
+        <li><span class="li-icon">⚡</span>"Hvad bør jeg handle på?"</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Eksempler</h3>
+      <div class="tag-row">
+        <span class="tag">💰 Budget</span>
+        <span class="tag">📈 Salgstal</span>
+        <span class="tag">🏃 Træningsdata</span>
+        <span class="tag">🛒 Kundeliste</span>
+        <span class="tag">⏱️ Tidsregistrering</span>
+        <span class="tag">🍽️ Madplan</span>
+      </div>
+      <div class="quote-box mt-md" style="font-size:0.62em;">
+        ChatGPT kan lave grafer, tabeller og resuméer direkte fra dine rådata.
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Mange i publikum har Excel-ark fra arbejdet. Understreg at man ikke behøver kende formler – man spørger bare ChatGPT på dansk om hvad tallene viser.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 27 · SØGNING OG DELING
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Søgning og deling</div>
+  <h2>Find gamle chats og del med andre</h2>
+  <div class="two-col">
+    <div>
+      <h3>Søg i dine chats</h3>
+      <p style="font-size:0.65em;">ChatGPT gemmer alle dine samtaler. Brug søgefeltet øverst til venstre til at finde dem igen.</p>
+      <div class="card mt-sm">
+        <p style="font-size:0.6em;margin:0;"><strong>Tip:</strong> Chats er dine noter. Projekter er systemet omkring noterne. Brug begge dele bevidst.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Del en chat</h3>
+      <ul class="icon-list">
+        <li><span class="li-icon">🔗</span>Klik på ··· ved siden af en chat → Del</li>
+        <li><span class="li-icon">📋</span>Kopiér linket og send det</li>
+        <li><span class="li-icon">👥</span>Projekter kan deles med et helt team</li>
+      </ul>
+      <div class="card mt-sm" style="border-left:4px solid var(--good-green);">
+        <p style="font-size:0.6em;margin:0;">Perfekt til at vise kolleger, klienter eller familiemedlemmer hvad du har lavet med ChatGPT.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Vis chat-søgefunktionen hurtigt live. Mange kender ikke til den. Del-funktionen er god til samarbejde og til at bevise over for skeptikere at ChatGPT virker.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 28 · DIN TUR
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Din tur</div>
+  <h2>Prøv det selv nu</h2>
+  <div class="challenge-grid">
+    <div class="challenge-card">
+      <div class="challenge-num">01</div>
+      <div class="challenge-title">Skriv til din nabo</div>
+      <div class="challenge-prompt">"Du er en høflig og venlig nabo. Skriv en mail til min nabo om at vi holder havefest lørdag fra kl. 14 og inviterer dem med. Tone: varm og uformel."</div>
+    </div>
+    <div class="challenge-card">
+      <div class="challenge-num">02</div>
+      <div class="challenge-title">Planlæg din uge</div>
+      <div class="challenge-prompt">"Hjælp mig med at planlægge min arbejdsuge. Jeg har: [dine opgaver]. Lav en dag-til-dag plan fra mandag til fredag med fokus på de vigtigste ting."</div>
+    </div>
+    <div class="challenge-card">
+      <div class="challenge-num">03</div>
+      <div class="challenge-title">Forklar det simpelt</div>
+      <div class="challenge-prompt">"Forklar [vælg et emne du finder svært] som om jeg er 12 år gammel. Brug eksempler fra hverdagen."</div>
+    </div>
+  </div>
+  <aside class="notes">
+    Giv deltagerne 10 minutter til at prøve mindst én af de tre opgaver. Gå rundt og hjælp. Opfordr dem til at dele hvad de fik ud af det til sidst.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 29 · TOP 5 RÅD
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Tag det med hjem</div>
+  <h2>Fem råd der gør forskellen</h2>
+  <ul class="tip-list">
+    <li>
+      <div class="tip-num">1</div>
+      <div><strong>Vær specifik.</strong> Jo mere kontekst du giver, desto bedre svar. Brug den gyldne formel: Rolle + Kontekst + Opgave + Format.</div>
+    </li>
+    <li>
+      <div class="tip-num">2</div>
+      <div><strong>Bed om at blive spurgt.</strong> Afslut din prompt med: "Stil mig tre spørgsmål først" – så bliver svaret meget mere præcist.</div>
+    </li>
+    <li>
+      <div class="tip-num">3</div>
+      <div><strong>Opsæt custom instructions.</strong> Fortæl ChatGPT hvem du er én gang – så slipper du for at gentage det i hver samtale.</div>
+    </li>
+    <li>
+      <div class="tip-num">4</div>
+      <div><strong>Brug projekter til gentagende opgaver.</strong> Opret ét projekt pr. emne og saml alt kontekst dér.</div>
+    </li>
+    <li>
+      <div class="tip-num">5</div>
+      <div><strong>Øv dig dagligt.</strong> 5 minutter om dagen giver mere end tre timers teori. Start i morgen tidlig.</div>
+    </li>
+  </ul>
+  <aside class="notes">
+    Tag god tid på hvert punkt. Disse fem ting er det som adskiller en begynder fra en erfaren bruger. Opfordr folk til at tage foto af dette slide.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 30 · RESSOURCER OG NÆSTE SKRIDT
+═══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Næste skridt</div>
+  <h2>Kom videre hjemmefra</h2>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <span class="resource-icon">💬</span>
+      <div class="resource-title">Start her</div>
+      <div class="resource-url">chat.openai.com</div>
+      <p class="small text-grey mt-sm">Gratis adgang – eller opgrader til Plus for alle funktioner</p>
+    </div>
+    <div class="resource-card">
+      <span class="resource-icon">📱</span>
+      <div class="resource-title">Mobil-app</div>
+      <div class="resource-url">ChatGPT – App Store / Google Play</div>
+      <p class="small text-grey mt-sm">Voice mode, kamerafoto og altid med i lommen</p>
+    </div>
+    <div class="resource-card">
+      <span class="resource-icon">🎓</span>
+      <div class="resource-title">Lær mere</div>
+      <div class="resource-url">YouTube: "ChatGPT dansk begynder"</div>
+      <p class="small text-grey mt-sm">Masser af gratis videoguides på dansk</p>
+    </div>
+  </div>
+  <div class="card mt-md" style="background:var(--uno-cream-dark);">
+    <p style="font-size:0.65em;margin:0;">
+      <strong>Morgendagens øvelse:</strong> Log ind på ChatGPT og prøv ét af de tre challenges fra i dag – men brug den gyldne formel denne gang.
+    </p>
+  </div>
+  <aside class="notes">
+    Afslut med opfordringen til at øve sig. Ingen lærer ChatGPT ved at se på det – man lærer ved at bruge det.
+  </aside>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 31 · TAK OG PÅ GENSYN
+═══════════════════════════════════════════════════════ -->
+<section class="demo-bg" style="padding:60px 80px;">
+  <div class="outro-slide">
+    <div class="uno-wordmark">UNO<span>banegaard</span></div>
+    <div class="uno-submark">KAFFEBAR &amp; VINBAR</div>
+    <h1 style="color:white;margin-top:0.5em;">Tak for i dag!</h1>
+    <p>Husk: ChatGPT bliver bedre jo mere du bruger det.</p>
+    <p>Spørgsmål? Find mig efter foredraget – eller skriv til mig.</p>
+    <div style="margin-top:40px;display:flex;gap:24px;align-items:flex-start;">
+      <div class="outro-qr">
+        📋 Snydearket<br>QR-kode
+      </div>
+      <div style="color:rgba(255,255,255,0.7);font-size:0.6em;line-height:1.8;">
+        ☕ Nyd din kaffe<br>
+        💬 Stil spørgsmål<br>
+        🤝 Mød de andre deltagere<br>
+        📋 Tag snydearket med hjem
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Slut med et smil. Fortæl at snydearket er klar til at tage med hjem. Tak for god stemning og godt engagement.
+  </aside>
+</section>
+
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0,
+    minScale: 0.5,
+    maxScale: 1.5,
+    autoAnimateEasing: 'ease',
+    pdfMaxPagesPerSlide: 1,
+    pdfSeparateFragments: false,
+    keyboard: {
+      83: function() { Reveal.togglePause(); } // S = pause/unpause (use S for speaker notes window)
+    }
+  });
+
+  // Open speaker notes with N key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'n' || e.key === 'N') {
+      window.open(
+        window.location.href.replace('index.html', '') + '?print-pdf',
+        '_blank'
+      );
+    }
+  });
+</script>
+</body>
+</html>
